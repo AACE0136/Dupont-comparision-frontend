@@ -1,0 +1,40 @@
+.similarity-score {
+    color: rgb(54, 174, 221) !important;
+}
+
+.similarity-score .MuiSlider-thumb {
+    width: 0 !important;
+}
+
+.MuiTableCell-root {
+    padding: 4px !important;
+    font-size: 12px !important;
+    color: #333 !important;
+}
+
+.MuiTableCell-root .category-label {
+    border-radius: 4px;
+}
+
+.summary-table-header {
+    background-color: #f5f1f1;
+    position: sticky;
+    top: 0;
+    z-index: 10; /* ensures it stays above the body rows */
+    padding: 8px !important;
+}
+
+.summary-table-header tr th {
+    color: gray;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.MuiTableHead-root .MuiTableCell-head{
+    padding: 8px !important;
+    color: gray !important;
+}
+
+.MuiCardContent-root {
+    padding: 12px !important;
+}

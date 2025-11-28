@@ -1,0 +1,40 @@
+.textbox-container {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.textbox-label {
+  font-size: 0.9rem;
+  color: #a5a3a3;
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+.textbox-input {
+  padding: 10px 12px;
+  border: 0px solid #c8c3c3;
+  border-radius: 20px;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  min-width: 300px;
+  height: 20px;
+  background-color: #f2f2f2;
+}
+
+.textbox-input:focus {
+  border-color: #3ab8d8;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.textbox-input-error {
+  border-color: #dc3545;
+}
+
+.textbox-error {
+  color: #dc3545;
+  font-size: 12px;
+  margin-top: 6px;
+  text-align: left;
+}

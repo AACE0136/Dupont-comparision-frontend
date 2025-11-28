@@ -1,0 +1,45 @@
+.container {
+  padding: 20px;
+}
+
+.header {
+  margin-bottom: 20px;
+  padding: 10px;
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.jsonWrapper {
+  display: flex;
+  gap: 20px;
+  height: 450px; /* consistent height */
+}
+
+.jsonBox {
+  flex: 1;
+  overflow: auto;
+  background: #f8f8f8;
+  padding: 10px;
+  border-radius: 6px;
+  white-space: pre-wrap;
+  font-family: monospace;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  height: 100%; /* fill parent height */
+}
+
+/* Highlights */
+.highlight-yellow {
+  background-color: yellow;
+}
+
+.highlight-green {
+  background-color: lightgreen;
+}
+
+.highlight-red {
+  background-color: #ffcccc;
+}

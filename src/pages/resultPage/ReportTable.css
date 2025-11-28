@@ -1,0 +1,96 @@
+.report-heading {
+  text-align: left;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.report-container {
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px dashed #ddd;
+  padding: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1200px;
+}
+
+th {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 12px 8px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  font-size: 14px;
+}
+
+td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  font-size: 14px;
+}
+
+thead {
+  background-color: #eaecf0;
+  font-weight: bold;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+  gap: 5px;
+}
+
+.pagination button {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #000;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.pagination button.active {
+  background-color: #ffd5d5;
+  color: #000;
+}
+
+.pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.status-matched {
+  color: #000;
+}
+
+.status-modified {
+  background-color: var(--json-modified-color);
+  color: #000;
+}
+
+.status-only-a {
+  background-color: var(--json1-removed-color);
+  color: #000;
+}
+
+.status-only-b {
+  background-color: var(--json2-added-color);
+  color: #000;
+}

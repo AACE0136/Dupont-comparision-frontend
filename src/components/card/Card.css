@@ -1,0 +1,10 @@
+.custom-card {
+  display: inline-block; 
+  border: 0px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  background-color: #fff;
+  transition: transform 0.2s ease;
+  max-width: 100%; 
+}

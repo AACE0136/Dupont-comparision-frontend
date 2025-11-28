@@ -1,0 +1,43 @@
+.custom-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease, opacity 0.3s ease;
+  min-width: 320px;
+}
+
+.custom-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Variants */
+.custom-button.primary {
+  background-color: var(--app-color);
+  color: white;
+}
+
+.custom-button.primary:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+.custom-button.secondary {
+  background-color: #e2e6ea;
+  color: #333;
+}
+
+.custom-button.secondary:hover:not(:disabled) {
+  background-color: #d6d8db;
+}
+
+.custom-button.danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+.custom-button.danger:hover:not(:disabled) {
+  background-color: #b02a37;
+}

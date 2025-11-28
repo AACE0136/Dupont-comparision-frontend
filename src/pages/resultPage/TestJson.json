@@ -1,0 +1,310 @@
+{
+  "data": [
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "LocalDateTable_d4f8fcbb-4622-4235-839d-c13c5d8db330",
+        "QueryDefinition": "Calendar(Date(Year(MIN('Account nonbillable'[Month])), 1, 1), Date(Year(MAX('Account nonbillable'[Month])), 12, 31))",
+        "Type": 2,
+        "TableName": "LocalDateTable_d4f8fcbb-4622-4235-839d-c13c5d8db330"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "NBThreads",
+        "QueryDefinition": "DISTINCT('Account nonbillable'[Thread])",
+        "Type": 2,
+        "TableName": "NBThreads"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "Account nonbillable",
+        "QueryDefinition": "let\n    Source = Excel.Workbook(Web.Contents(\"https://affineindia.sharepoint.com/sites/UT/Shared%20Documents/06.%20DUT%20PBI%20Backend%20data/Account_nonbillable.xlsx\"), null, true),\n    Sheet1_Sheet = Source{[Item=\"Sheet1\",Kind=\"Sheet\"]}[Data],\n    #\"Promoted Headers\" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Month\", type date}, {\"Month-Wk\", type date}, {\"Billed\", type number}, {\"Estimated_Buffer\", type number}, {\"Buffer\", type number}, {\"Extra_Buffer\", type number}, {\"Blocked\", type number}, {\"Bench\", type number}, {\"Training\", type number}, {\"Overhead\", type number}, {\"Notice\", type number}, {\"Total_Resources\", type number}, {\"Activity_Hour\", type number}, {\"Total Delivery\", type number}, {\"Total Non-Delivery\", type number}, {\"Weekday\", type number}, {\"Weekend\", type number}, {\"Utilization\", type number}, {\"Designation Delivery\", type number}, {\"Designation Non-Delivery\", type number}, {\"Internal\", type number}})\nin\n    #\"Changed Type\"",
+        "Type": 4,
+        "TableName": "Account nonbillable"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "Accounts",
+        "QueryDefinition": "DISTINCT('Account billable'[Account_Name])",
+        "Type": 2,
+        "TableName": "Accounts"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "LocalDateTable_b3a66229-384a-4beb-97bc-268741508fb5",
+        "QueryDefinition": "Calendar(Date(Year(MIN('Table'[Month-Wk])), 1, 1), Date(Year(MAX('Table'[Month-Wk])), 12, 31))",
+        "Type": 2,
+        "TableName": "LocalDateTable_b3a66229-384a-4beb-97bc-268741508fb5"
+      }
+    },
+    {
+      "tag": "json2only",
+      "chunk": {
+        "Name": "parameter_test1",
+        "QueryDefinition": "{\n    (\"Bench\", NAMEOF('Executive_t2_combined'[Bench]), 0),\n    (\"Billed\", NAMEOF('Executive_t2_combined'[Billed]), 1),\n    (\"Blocked\", NAMEOF('Executive_t2_combined'[Blocked]), 2),\n    (\"Buffer\", NAMEOF('Executive_t2_combined'[Buffer]), 3)\n}",
+        "Type": 2,
+        "TableName": "parameter_test1"
+      }
+    },
+    {
+      "tag": "modified",
+      "mismatched_keys": [
+        "QueryDefinition"
+      ],
+      "json1": {
+        "Name": "Executive_top5_combined",
+        "QueryDefinition": "let\n    Source = Excel.Workbook(Web.Contents(\"https://affineindia.sharepoint.com/sites/UT/Shared%20Documents/06.%20DUT%20PBI%20Backend%20data/Executive_top5_combined.xlsx\"), null, true),\n    Sheet1_Sheet = Source{[Item=\"Sheet1\",Kind=\"Sheet\"]}[Data],\n    #\"Promoted Headers\" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Rank\", type number}, {\"Month-Wk\", type date}, {\"Utilization\", type number}})\nin\n    #\"Changed Type\"",
+        "Type": 4,
+        "TableName": "Executive_top5_combined"
+      },
+      "json2": {
+        "Name": "Executive_top5_combined",
+        "QueryDefinition": "let\n    Source = Excel.Workbook(Web.Contents(\"https://affineindia.sharepoint.com/sites/UT/Shared%20Documents/06.%20DUT%20PBI%20Backend%20data/Executive_top5_combined.xlsx\"), null, true),\n    Sheet1_Sheet = Source{[Item=\"Sheet1\",Kind=\"Sheet\"]}[Data],\n    #\"Promoted Headers\" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Rank\", type number}, {\"Month-Wk\", type date}, {\"Utilization\", type number}}),\n    #\"Removed Columns\" = Table.RemoveColumns(#\"Changed Type\",{\"Month\"})\nin\n    #\"Removed Columns\"",
+        "Type": 4,
+        "TableName": "Executive_top5_combined"
+      },
+      "mismatch_details": {
+        "QueryDefinition": {
+          "json1": "let\n    Source = Excel.Workbook(Web.Contents(\"https://affineindia.sharepoint.com/sites/UT/Shared%20Documents/06.%20DUT%20PBI%20Backend%20data/Executive_top5_combined.xlsx\"), null, true),\n    Sheet1_Sheet = Source{[Item=\"Sheet1\",Kind=\"Sheet\"]}[Data],\n    #\"Promoted Headers\" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Rank\", type number}, {\"Month-Wk\", type date}, {\"Utilization\", type number}})\nin\n    #\"Changed Type\"",
+          "json2": "let\n    Source = Excel.Workbook(Web.Contents(\"https://affineindia.sharepoint.com/sites/UT/Shared%20Documents/06.%20DUT%20PBI%20Backend%20data/Executive_top5_combined.xlsx\"), null, true),\n    Sheet1_Sheet = Source{[Item=\"Sheet1\",Kind=\"Sheet\"]}[Data],\n    #\"Promoted Headers\" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Rank\", type number}, {\"Month-Wk\", type date}, {\"Utilization\", type number}}),\n    #\"Removed Columns\" = Table.RemoveColumns(#\"Changed Type\",{\"Month\"})\nin\n    #\"Removed Columns\""
+        }
+      }
+    },
+    {
+      "tag": "json1only",
+      "chunk": {
+        "Name": "LocalDateTable_9b5fa696-2bd1-457d-90ae-4f0a5e717d0a",
+        "QueryDefinition": "Calendar(Date(Year(MIN('Sheet1 (2)'[Month-Wk])), 1, 1), Date(Year(MAX('Sheet1 (2)'[Month-Wk])), 12, 31))",
+        "Type": 2,
+        "TableName": "LocalDateTable_9b5fa696-2bd1-457d-90ae-4f0a5e717d0a"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "LocalDateTable_eecbad34-2bba-4145-8405-20c74c1699f3",
+        "QueryDefinition": "Calendar(Date(Year(MIN('Executive_t2_combined'[Weekending])), 1, 1), Date(Year(MAX('Executive_t2_combined'[Weekending])), 12, 31))",
+        "Type": 2,
+        "TableName": "LocalDateTable_eecbad34-2bba-4145-8405-20c74c1699f3"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "LocalDateTable_d8f50bc2-8fc5-48fc-a71c-c6e3a3b63540",
+        "QueryDefinition": "Calendar(Date(Year(MIN('Account nonbillable'[Month-Wk])), 1, 1), Date(Year(MAX('Account nonbillable'[Month-Wk])), 12, 31))",
+        "Type": 2,
+        "TableName": "LocalDateTable_d8f50bc2-8fc5-48fc-a71c-c6e3a3b63540"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "Threads",
+        "QueryDefinition": "DISTINCT('Account billable'[Thread])",
+        "Type": 2,
+        "TableName": "Threads"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "Location",
+        "QueryDefinition": "DISTINCT(Executive_t1_combined[Location])",
+        "Type": 2,
+        "TableName": "Location"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "Threads_Filtered",
+        "QueryDefinition": "UNION(VALUES('Account billable'[Thread]), {BLANK()})\n",
+        "Type": 2,
+        "TableName": "Threads_Filtered"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "NB_Accounts",
+        "QueryDefinition": "DISTINCT('Account nonbillable'[Account_Name])",
+        "Type": 2,
+        "TableName": "NB_Accounts"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "DateTableTemplate_3c50d34f-256d-4e3e-b31c-5054bded9600",
+        "QueryDefinition": "Calendar(Date(2015,1,1), Date(2015,1,1))",
+        "Type": 2,
+        "TableName": "DateTableTemplate_3c50d34f-256d-4e3e-b31c-5054bded9600"
+      }
+    },
+    {
+      "tag": "modified",
+      "mismatched_keys": [
+        "QueryDefinition"
+      ],
+      "json1": {
+        "Name": "Sheet1 (2)",
+        "QueryDefinition": "let\n    Source = Excel.Workbook(Web.Contents(\"https://affineindia.sharepoint.com/sites/UT/Shared%20Documents/06.%20DUT%20PBI%20Backend%20data/Account_billable.xlsx\"), null, true),\n    Sheet1_Sheet = Source{[Item=\"Sheet1\",Kind=\"Sheet\"]}[Data],\n    #\"Promoted Headers\" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Location\", type text}, {\"Account_Name\", type text}, {\"Thread\", type text}, {\"Month\", type datetime}, {\"Month-Wk\", type datetime}, {\"Billed\", Int64.Type}, {\"Estimated_Buffer\", Int64.Type}, {\"Buffer\", Int64.Type}, {\"Extra_Buffer\", Int64.Type}, {\"Activity_Hour\", Int64.Type}, {\"Total Delivery\", Int64.Type}, {\"Total Non-Delivery\", type any}, {\"Weekday\", Int64.Type}, {\"Utilization Type\", type text}, {\"Utilization\", type number}, {\"Designation_Name\", type text}, {\"Designation Delivery\", Int64.Type}, {\"Designation Non-Delivery\", type any}, {\"Weekend\", type any}})\nin\n    #\"Changed Type\"",
+        "Type": 4,
+        "TableName": "Sheet1 (2)"
+      },
+      "json2": {
+        "Name": "Sheet1 (2)",
+        "QueryDefinition": "let\n    Source = Excel.Workbook(Web.Contents(\"https://affineindia.sharepoint.com/sites/UT/Shared%20Documents/06.%20DUT%20PBI%20Backend%20data/Account_billable.xlsx\"), null, true),\n    Sheet1_Sheet = Source{[Item=\"Sheet1\",Kind=\"Sheet\"]}[Data],\n    #\"Promoted Headers\" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Location\", type text}, {\"Account_Name\", type text}, {\"Thread\", type text}, {\"Month\", type datetime}, {\"Month-Wk\", type datetime}, {\"Billed\", Int64.Type}, {\"Estimated_Buffer\", Int64.Type}, {\"Buffer\", Int64.Type}, {\"Extra_Buffer\", Int64.Type}, {\"Activity_Hour\", Int64.Type}, {\"Total Delivery\", Int64.Type}, {\"Total Non-Delivery\", type any}, {\"Weekday\", Int64.Type}, {\"Utilization Type\", type text}, {\"Utilization\", type number}, {\"Designation_Name\", type text}, {\"Designation Delivery\", Int64.Type}, {\"Designation Non-Delivery\", type any}, {\"Weekend\", type any}}),\n    #\"Appended Query\" = Table.Combine({#\"Changed Type\", #\"Account billable\"})\nin\n    #\"Appended Query\"",
+        "Type": 4,
+        "TableName": "Sheet1 (2)"
+      },
+      "mismatch_details": {
+        "QueryDefinition": {
+          "json1": "let\n    Source = Excel.Workbook(Web.Contents(\"https://affineindia.sharepoint.com/sites/UT/Shared%20Documents/06.%20DUT%20PBI%20Backend%20data/Account_billable.xlsx\"), null, true),\n    Sheet1_Sheet = Source{[Item=\"Sheet1\",Kind=\"Sheet\"]}[Data],\n    #\"Promoted Headers\" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Location\", type text}, {\"Account_Name\", type text}, {\"Thread\", type text}, {\"Month\", type datetime}, {\"Month-Wk\", type datetime}, {\"Billed\", Int64.Type}, {\"Estimated_Buffer\", Int64.Type}, {\"Buffer\", Int64.Type}, {\"Extra_Buffer\", Int64.Type}, {\"Activity_Hour\", Int64.Type}, {\"Total Delivery\", Int64.Type}, {\"Total Non-Delivery\", type any}, {\"Weekday\", Int64.Type}, {\"Utilization Type\", type text}, {\"Utilization\", type number}, {\"Designation_Name\", type text}, {\"Designation Delivery\", Int64.Type}, {\"Designation Non-Delivery\", type any}, {\"Weekend\", type any}})\nin\n    #\"Changed Type\"",
+          "json2": "let\n    Source = Excel.Workbook(Web.Contents(\"https://affineindia.sharepoint.com/sites/UT/Shared%20Documents/06.%20DUT%20PBI%20Backend%20data/Account_billable.xlsx\"), null, true),\n    Sheet1_Sheet = Source{[Item=\"Sheet1\",Kind=\"Sheet\"]}[Data],\n    #\"Promoted Headers\" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Location\", type text}, {\"Account_Name\", type text}, {\"Thread\", type text}, {\"Month\", type datetime}, {\"Month-Wk\", type datetime}, {\"Billed\", Int64.Type}, {\"Estimated_Buffer\", Int64.Type}, {\"Buffer\", Int64.Type}, {\"Extra_Buffer\", Int64.Type}, {\"Activity_Hour\", Int64.Type}, {\"Total Delivery\", Int64.Type}, {\"Total Non-Delivery\", type any}, {\"Weekday\", Int64.Type}, {\"Utilization Type\", type text}, {\"Utilization\", type number}, {\"Designation_Name\", type text}, {\"Designation Delivery\", Int64.Type}, {\"Designation Non-Delivery\", type any}, {\"Weekend\", type any}}),\n    #\"Appended Query\" = Table.Combine({#\"Changed Type\", #\"Account billable\"})\nin\n    #\"Appended Query\""
+        }
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "LocalDateTable_786a0b7b-6e10-452b-8e85-6a6c66f24c65",
+        "QueryDefinition": "Calendar(Date(Year(MIN('Executive_top5_combined'[Month-Wk])), 1, 1), Date(Year(MAX('Executive_top5_combined'[Month-Wk])), 12, 31))",
+        "Type": 2,
+        "TableName": "LocalDateTable_786a0b7b-6e10-452b-8e85-6a6c66f24c65"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "LocalDateTable_5be1bc3a-4498-4899-bb82-b7bda2c10886",
+        "QueryDefinition": "Calendar(Date(Year(MIN('Account billable'[Month])), 1, 1), Date(Year(MAX('Account billable'[Month])), 12, 31))",
+        "Type": 2,
+        "TableName": "LocalDateTable_5be1bc3a-4498-4899-bb82-b7bda2c10886"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "Executive_t3_combined",
+        "QueryDefinition": "let\n    Source = Excel.Workbook(Web.Contents(\"https://affineindia.sharepoint.com/sites/UT/Shared%20Documents/06.%20DUT%20PBI%20Backend%20data/Executive_t3_combined.xlsx\"), null, true),\n    Sheet1_Sheet = Source{[Item=\"Sheet1\",Kind=\"Sheet\"]}[Data],\n    #\"Promoted Headers\" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Utilization\", type number}, {\"Weekending\", type date}})\nin\n    #\"Changed Type\"",
+        "Type": 4,
+        "TableName": "Executive_t3_combined"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "Executive_t2_combined",
+        "QueryDefinition": "let\n    Source = Excel.Workbook(Web.Contents(\"https://affineindia.sharepoint.com/sites/UT/Shared%20Documents/06.%20DUT%20PBI%20Backend%20data/Executive_t2_combined.xlsx\"), null, true),\n    Sheet1_Sheet = Source{[Item=\"Sheet1\",Kind=\"Sheet\"]}[Data],\n    #\"Promoted Headers\" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Weekending\", type date}, {\"Billed\", type number}, {\"Estimated Buffer\", type number}, {\"Buffer\", type number}, {\"Extra Buffer\", type number}, {\"New\", type number}, {\"Blocked\", type number}, {\"Internal\", type number}, {\"Bench\", type number}, {\"Training\", type number}, {\"Overhead\", type number}, {\"Leave\", type number}, {\"Notice\", type number}, {\"Total\", type number}})\nin\n    #\"Changed Type\"",
+        "Type": 4,
+        "TableName": "Executive_t2_combined"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "Account billable",
+        "QueryDefinition": "let\n    Source = Excel.Workbook(Web.Contents(\"https://affineindia.sharepoint.com/sites/UT/Shared%20Documents/06.%20DUT%20PBI%20Backend%20data/Account_billable.xlsx\"), null, true),\n    Sheet1_Sheet = Source{[Item=\"Sheet1\",Kind=\"Sheet\"]}[Data],\n    #\"Promoted Headers\" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Month-Wk\", type date}, {\"Billed\", type number}, {\"Estimated_Buffer\", type number}, {\"Buffer\", type number}, {\"Extra_Buffer\", type number}, {\"Activity_Hour\", type number}, {\"Total Delivery\", type number}, {\"Total Non-Delivery\", type number}, {\"Weekday\", type number}, {\"Utilization\", type number}, {\"Designation Delivery\", type number}, {\"Designation Non-Delivery\", type number}, {\"Weekend\", type number}}),\n    #\"Filtered Rows\" = Table.SelectRows(#\"Changed Type\", each true),\n    #\"Changed Type1\" = Table.TransformColumnTypes(#\"Filtered Rows\",{{\"Month\", type date}})\nin\n    #\"Changed Type1\"",
+        "Type": 4,
+        "TableName": "Account billable"
+      }
+    },
+    {
+      "tag": "json1only",
+      "chunk": {
+        "Name": "LocalDateTable_6969c6ac-0111-4756-aff9-342c79734a07",
+        "QueryDefinition": "Calendar(Date(Year(MIN('Sheet1 (2)'[Month])), 1, 1), Date(Year(MAX('Sheet1 (2)'[Month])), 12, 31))",
+        "Type": 2,
+        "TableName": "LocalDateTable_6969c6ac-0111-4756-aff9-342c79734a07"
+      }
+    },
+    {
+      "tag": "modified",
+      "mismatched_keys": [
+        "QueryDefinition"
+      ],
+      "json1": {
+        "Name": "Executive_t1_combined",
+        "QueryDefinition": "let\n    Source = Excel.Workbook(Web.Contents(\"https://affineindia.sharepoint.com/sites/UT/Shared%20Documents/06.%20DUT%20PBI%20Backend%20data/Executive_t1_combined.xlsx\"), null, true),\n    Sheet1_Sheet = Source{[Item=\"Sheet1\",Kind=\"Sheet\"]}[Data],\n    #\"Promoted Headers\" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),\n    #\"Filtered Rows\" = Table.SelectRows(#\"Promoted Headers\", each true),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Filtered Rows\",{{\"SoW Utilization\", type number}, {\"Profitability Utilization\", type number}, {\"Actual Utilization\", type number}, {\"Delivery Hours\", type number}, {\"Non Delivery Hours\", type number}, {\"Sow Utilization Delta\", type number}, {\"Prof Utilization Delta\", type number}, {\"Actual Utilization Delta\", type number}, {\"Delivery Hours Delta\", type number}, {\"Non Delivery Hours Delta\", type number}})\nin\n    #\"Changed Type\"",
+        "Type": 4,
+        "TableName": "Executive_t1_combined"
+      },
+      "json2": {
+        "Name": "Executive_t1_combined",
+        "QueryDefinition": "let\n    Source = Csv.Document(Web.Contents(\"https://affineindia.sharepoint.com/sites/UT/Shared%20Documents/test/Executive_t1_combined.csv\"),[Delimiter=\",\", Columns=15, Encoding=1252, QuoteStyle=QuoteStyle.None]),\n    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Location\", type text}, {\"Org\", type text}, {\"Snapshot\", type text}, {\"Resource Group\", type text}, {\"Level\", type text}, {\"SoW Utilization\", type number}, {\"Profitability Utilization\", type number}, {\"Actual Utilization\", type number}, {\"Delivery Hours\", type number}, {\"Non Delivery Hours\", type number}, {\"Sow Utilization Delta\", Int64.Type}, {\"Prof Utilization Delta\", Int64.Type}, {\"Actual Utilization Delta\", Int64.Type}, {\"Delivery Hours Delta\", Int64.Type}, {\"Non Delivery Hours Delta\", Int64.Type}})\nin\n    #\"Changed Type\"",
+        "Type": 4,
+        "TableName": "Executive_t1_combined"
+      },
+      "mismatch_details": {
+        "QueryDefinition": {
+          "json1": "let\n    Source = Excel.Workbook(Web.Contents(\"https://affineindia.sharepoint.com/sites/UT/Shared%20Documents/06.%20DUT%20PBI%20Backend%20data/Executive_t1_combined.xlsx\"), null, true),\n    Sheet1_Sheet = Source{[Item=\"Sheet1\",Kind=\"Sheet\"]}[Data],\n    #\"Promoted Headers\" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),\n    #\"Filtered Rows\" = Table.SelectRows(#\"Promoted Headers\", each true),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Filtered Rows\",{{\"SoW Utilization\", type number}, {\"Profitability Utilization\", type number}, {\"Actual Utilization\", type number}, {\"Delivery Hours\", type number}, {\"Non Delivery Hours\", type number}, {\"Sow Utilization Delta\", type number}, {\"Prof Utilization Delta\", type number}, {\"Actual Utilization Delta\", type number}, {\"Delivery Hours Delta\", type number}, {\"Non Delivery Hours Delta\", type number}})\nin\n    #\"Changed Type\"",
+          "json2": "let\n    Source = Csv.Document(Web.Contents(\"https://affineindia.sharepoint.com/sites/UT/Shared%20Documents/test/Executive_t1_combined.csv\"),[Delimiter=\",\", Columns=15, Encoding=1252, QuoteStyle=QuoteStyle.None]),\n    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Location\", type text}, {\"Org\", type text}, {\"Snapshot\", type text}, {\"Resource Group\", type text}, {\"Level\", type text}, {\"SoW Utilization\", type number}, {\"Profitability Utilization\", type number}, {\"Actual Utilization\", type number}, {\"Delivery Hours\", type number}, {\"Non Delivery Hours\", type number}, {\"Sow Utilization Delta\", Int64.Type}, {\"Prof Utilization Delta\", Int64.Type}, {\"Actual Utilization Delta\", Int64.Type}, {\"Delivery Hours Delta\", Int64.Type}, {\"Non Delivery Hours Delta\", Int64.Type}})\nin\n    #\"Changed Type\""
+        }
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "Org",
+        "QueryDefinition": "DISTINCT(Executive_t1_combined[Org])",
+        "Type": 2,
+        "TableName": "Org"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "Accounts_new",
+        "QueryDefinition": "\nUNION(\n    DISTINCT('Account billable'[Account_Name]),\n    DATATABLE(\n        \"Account_Name\", STRING,\n        {\n            {\"AA\"}\n        }\n    )\n)\n",
+        "Type": 2,
+        "TableName": "Accounts_new"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "Table",
+        "QueryDefinition": "\nCALCULATETABLE(\n    \n        SUMMARIZE(\n            'Account billable',\n            'Account billable'[Thread],\n            'Account billable'[Month-Wk],\n            \"UniqueBilled1\", MAX('Account billable'[Billed])\n        ),\n    'Account billable'[Thread] = \"Bing_MSN_Extended_with_AdOps_Part1\",\n    'Account billable'[Account_Name] = \"Microsoft\"\n)",
+        "Type": 2,
+        "TableName": "Table"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "LocalDateTable_a8123ada-8436-4569-9ca6-7a63fc7d96f6",
+        "QueryDefinition": "Calendar(Date(Year(MIN('Account billable'[Month-Wk])), 1, 1), Date(Year(MAX('Account billable'[Month-Wk])), 12, 31))",
+        "Type": 2,
+        "TableName": "LocalDateTable_a8123ada-8436-4569-9ca6-7a63fc7d96f6"
+      }
+    },
+    {
+      "tag": "matched",
+      "chunk": {
+        "Name": "LocalDateTable_788e2ccc-87b1-4b97-a030-95cb2288ef8f",
+        "QueryDefinition": "Calendar(Date(Year(MIN('Executive_t3_combined'[Weekending])), 1, 1), Date(Year(MAX('Executive_t3_combined'[Weekending])), 12, 31))",
+        "Type": 2,
+        "TableName": "LocalDateTable_788e2ccc-87b1-4b97-a030-95cb2288ef8f"
+      }
+    },
+    {
+      "tag": "json2only",
+      "chunk": {
+        "Name": "Parameter_test2",
+        "QueryDefinition": "GENERATESERIES(0, 20, 1)",
+        "Type": 2,
+        "TableName": "Parameter_test2"
+      }
+    }
+  ]
+}

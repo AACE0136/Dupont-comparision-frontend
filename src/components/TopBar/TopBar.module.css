@@ -1,0 +1,19 @@
+.appBar {
+  background-color: #5990c7;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-weight: bold;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
